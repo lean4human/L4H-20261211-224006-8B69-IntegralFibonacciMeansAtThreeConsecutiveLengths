@@ -24,6 +24,30 @@
           "value": "判定斐波那契数列中算术平均值为整数的初段长度能否包含三个连续的正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero cannot be a starting length. Starting at one is within the original quantified domain, but the mean at length three is four thirds and excludes that start from the set formulation.",
+        "correspondence": {
+          "conclusion": "The target conjoins integrality at the starting length and its first two successors using a single existential witness.",
+          "correspondence": "Nat.fib supplies the same recurrence, the inclusive interval sums the same prefix, and a positive length divides its prefix sum exactly when the mean is integral.",
+          "definitions": "Page one defines the Fibonacci recurrence from indices zero and one and the mean of the terms from index one through the given positive length.",
+          "hypotheses": "The source restricts the starting length to a positive integer. Its two successors are also positive, so all denominators are defined.",
+          "reviewer": "site-review-plYgW4YjJgd_I4JycJDogEs9vdrYlDu-W7hfOUg1n24",
+          "scope": "The question concerns consecutive lengths with common difference one, as also asked in the last sentence of Question One dot Twenty-One. The separate arbitrary progression question is answered in Theorem One dot Twenty-Two.",
+          "source_statement": "Question One dot Twenty on page five asks whether the arithmetic means of the first Fibonacci terms are all integral at three consecutive positive lengths."
+        },
+        "dependencies": "The target uses Mathlib for natural numbers, Fibonacci values, inclusive finite intervals, sums and divisibility. Its declaration relies solely on those definitions.",
+        "domains": "The witness ranges over positive integers represented by natural numbers subject to strict positivity. The terms of every Fibonacci prefix and their sum are natural numbers.",
+        "evidence": {
+          "audit_sha256": "4463594077e24313e7e91af5eb299da338025a6781dff70ba9d4aea1fa6ba56f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "453b91457f0011c4575b4576a555b6162824c8812fcddd66d319a237ad9bd290"
+        },
+        "nonvacuity": "Every positive integer is a candidate starting length. The existential assertion requires three simultaneous divisibility tests and is an open question in the cited restatement.",
+        "preparer": "site-publication-af7a8ac62e028b49e53582d777b570e347944e1c",
+        "reviewer": "site-review-plYgW4YjJgd_I4JycJDogEs9vdrYlDu-W7hfOUg1n24",
+        "source_sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e",
+        "target_digest": "28bf4f42a82462421ae998d4f1e2d9e60632d05bedbd3164b854c07073d016d1"
+      },
       "source": {
         "authors": [
           "F. Luca",
@@ -35,7 +59,7 @@
         "revision": "af7a8ac62e028b49e53582d777b570e347944e1c",
         "sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28bf4f42a82462421ae998d4f1e2d9e60632d05bedbd3164b854c07073d016d1"
     }
   }
