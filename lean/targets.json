@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224006-8B69-IntegralFibonacciMeansAtThreeConsecutiveLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(F_i)_{i\\geq 0}$ be the Fibonacci sequence, with $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for every $i\\geq 0$. For a positive integer $m$, let\n$$\nA_F(m)=\\frac{1}{m}\\sum_{i=1}^{m}F_i.\n$$\nDoes there exist a positive integer $n$ such that $A_F(n)$, $A_F(n+1)$, and $A_F(n+2)$ are all integers?",
+          "title": "Integral Fibonacci arithmetic means at three consecutive lengths",
+          "value": "Determines whether the Fibonacci prefix lengths with integral arithmetic means can include a run of three consecutive positive integers."
+        },
+        "zh": {
+          "statement": "设 $(F_i)_{i\\geq 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且对每个 $i\\geq 0$，有 $F_{i+2}=F_{i+1}+F_i$。对正整数 $m$，定义\n$$\nA_F(m)=\\frac{1}{m}\\sum_{i=1}^{m}F_i.\n$$\n是否存在正整数 $n$，使得 $A_F(n)$、$A_F(n+1)$ 和 $A_F(n+2)$ 全都是整数？",
+          "title": "三个连续长度的斐波那契算术平均值都是整数吗？",
+          "value": "判定斐波那契数列中算术平均值为整数的初段长度能否包含三个连续的正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. Luca",
+          "D. Marques"
+        ],
+        "locator": "Question One dot Twenty on page five of the first version of Mandal and Mohan’s paper.",
+        "path": "README.md",
+        "prior_credit": "Mandal and Mohan credit F. Luca and D. Marques through reference nineteen. Their Theorem One dot Twenty-Four gives necessary congruence conditions for a triple.",
+        "revision": "af7a8ac62e028b49e53582d777b570e347944e1c",
+        "sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e"
+      },
+      "state": "preparing",
+      "target_digest": "28bf4f42a82462421ae998d4f1e2d9e60632d05bedbd3164b854c07073d016d1"
+    }
+  }
 }
