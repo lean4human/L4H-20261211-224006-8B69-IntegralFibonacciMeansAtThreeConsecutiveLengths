@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero supplies an initial value and is outside the sum. Index one supplies the first term and is included for every positive length.",
+      "clause": "fibonacci-recurrence",
+      "conclusion": "The summands in the Lean divisibility predicate are the same Fibonacci values as the summands in the paper's prefix means.",
+      "definitions": "Nat.fib agrees with the Fibonacci sequence determined by the two stated initial values and the second order recurrence.",
+      "dependencies": "The sequence is provided by Nat.fib from Mathlib. Its use carries no hypothesis on the starting length beyond those stated in the proposition.",
+      "hypotheses": "The sequence starts at index zero as specified on page one. The interval of terms used by the mean starts at index one.",
+      "nonvacuity": "The initial values determine all later terms by natural number recursion. The definition therefore supplies a value at every index of each positive prefix.",
+      "quantifiers": "The recurrence applies to every nonnegative index. The summation uses its uniquely defined values at the indicated positive indices.",
+      "scope_and_credit": "Mandal and Mohan give the sequence conventions on page one. Luca and Marques are credited with the consecutive means question on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the sum contains the single term at index one. Length zero is outside the source's mean and is excluded by the witness condition.",
+      "clause": "prefix-mean-integrality",
+      "conclusion": "The natural number divisibility relation has the length on the left and the prefix sum on the right. It expresses the source's integrality condition in both directions.",
+      "definitions": "The inclusive interval from one to the length sums every term in the prefix. For a positive length the rational quotient is integral exactly when the length divides that natural number sum.",
+      "dependencies": "This translation uses the inclusive natural interval, the Fibonacci function and natural divisibility from Mathlib. The equivalence with integrality uses ordinary integer division of a positive rational quotient.",
+      "hypotheses": "Positivity ensures that all three denominators are nonzero. Each sum contains natural number summands and has a positive first term.",
+      "nonvacuity": "Positive lengths give nonempty prefixes and positive sums. An integer value of the mean is then positive, in agreement with the paper's positive natural number convention.",
+      "quantifiers": "The source defines a mean for every positive length. The same local Lean predicate is applied to each of the three positive lengths selected by the witness.",
+      "scope_and_credit": "The mean is introduced on page one of the Mandal and Mohan preprint. The divisibility set on page five uses the same sum and imposes a lower bound of two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded directly. The question permits testing one, whose third prefix mean is four thirds, as checked in the proof of Theorem One dot Twenty-Four.",
+      "clause": "positive-lengths",
+      "conclusion": "A witness must satisfy the positivity condition along with all three divisibility requirements. The positivity condition alone establishes no qualifying triple.",
+      "definitions": "The witness is a starting length, and adding one and two gives the other two prefix lengths with the same indexing convention.",
+      "dependencies": "The positivity condition is an ordinary natural number inequality. The paper's calculation at length three is used only to compare with the equivalent set formulation.",
+      "hypotheses": "The inequality in the target asserts positivity of the starting length. Both succeeding lengths inherit positivity from this inequality.",
+      "nonvacuity": "Positive starting lengths exist and the formula requires the substantive divisibility tests at all three of the associated lengths.",
+      "quantifiers": "The proposition binds a single natural number existentially. The strict lower bound selects exactly the positive integers of the question.",
+      "scope_and_credit": "The question explicitly specifies a positive starting integer in the Mandal and Mohan restatement credited to Luca and Marques.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the divisibility set restricted to lengths of at least two, the only additional candidate admitted by the question is start one. Its third mean is four thirds, so the set formulation has the same truth value.",
+      "clause": "consecutive-triple",
+      "conclusion": "The target asserts that all three means are integral simultaneously. A proof would supply a qualifying starting length and a disproof would exclude every positive starting length.",
+      "definitions": "Each test uses the same arithmetic mean definition for the indicated prefix length. The local predicate rewrites each test as the corresponding divisibility condition.",
+      "dependencies": "The proposition uses only the displayed Fibonacci prefix sum predicate and natural numbers. Theorem One dot Twenty-Four supplies conditional congruence restrictions on a putative witness.",
+      "hypotheses": "The witness ranges over all positive integers. The offsets require successive lengths with common difference one throughout the triple.",
+      "nonvacuity": "Each conjunct imposes a separate arithmetic condition at a prescribed length. The witness must meet all three conditions, including the one at the second successor.",
+      "quantifiers": "The three tests share one existential witness. The two successor lengths are fixed offsets from that witness and have no independent choices.",
+      "scope_and_credit": "The exact existential question is Question One dot Twenty credited to Luca and Marques. The last sentence of the next question is its set formulation. The preceding progression question allows a variable common difference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "453b91457f0011c4575b4576a555b6162824c8812fcddd66d319a237ad9bd290",
+  "repository": "lean4human/L4H-20261211-224006-8B69-IntegralFibonacciMeansAtThreeConsecutiveLengths",
+  "reviewer_operation": "site-review-plYgW4YjJgd_I4JycJDogEs9vdrYlDu-W7hfOUg1n24",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the page one definition of the Fibonacci sequence and its arithmetic prefix mean, and the positive starting integer and three simultaneous integrality requirements in Question One dot Twenty on page five. The target uses the same prefix and the equivalent divisibility condition at all three lengths. Question One dot Twenty-One's final sentence repeats the same claim in terms of the divisibility set. The omitted start of one fails because the mean at length three is four thirds, as the proof of Theorem One dot Twenty-Four records. The arbitrary progression question permits a variable positive common difference and has its own answer in Theorem One dot Twenty-Two. The Mandal and Mohan preprint expressly credits Luca and Marques and lists their journal article as reference nineteen.",
+  "source_digest": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e",
+  "target_id": "proposition"
+}

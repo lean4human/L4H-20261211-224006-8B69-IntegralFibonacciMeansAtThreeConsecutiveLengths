@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_i)_{i\\geq 0}$ be the Fibonacci sequence, with $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for every $i\\geq 0$.",
+      "id": "fibonacci-recurrence",
+      "lean_fragment": "m ∣ (Finset.Icc 1 m).sum Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, let\n$$\nA_F(m)=\\frac{1}{m}\\sum_{i=1}^{m}F_i.\n$$",
+      "id": "prefix-mean-integrality",
+      "lean_fragment": "m ∣ (Finset.Icc 1 m).sum Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lengths are positive integers. The mean at length $m$ starts at $F_1$ and includes $F_m$.",
+      "id": "positive-lengths",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ integralMean n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $n$ such that $A_F(n)$, $A_F(n+1)$, and $A_F(n+2)$ are all integers?",
+      "id": "consecutive-triple",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ integralMean n ∧ integralMean (n + 1) ∧ integralMean (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af7a8ac62e028b49e53582d777b570e347944e1c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses integrality as divisibility of each Fibonacci prefix sum by its positive length. It asks for one starting length whose mean and both successor means are integral.",
+      "credit": "Mandal and Mohan explicitly attribute the question to F. Luca and D. Marques and cite their 2025 paper. Mandal and Mohan prove necessary congruence conditions for any qualifying triple.",
+      "motivation": "Luca and Marques established that integral arithmetic means occur at infinitely many pairs of consecutive Fibonacci prefix lengths. The next case asks whether a run of three consecutive positive lengths can occur.",
+      "statement": "Let $(F_i)_{i\\geq 0}$ be the Fibonacci sequence, with $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for every $i\\geq 0$. For a positive integer $m$, let\n$$\nA_F(m)=\\frac{1}{m}\\sum_{i=1}^{m}F_i.\n$$\nDoes there exist a positive integer $n$ such that $A_F(n)$, $A_F(n+1)$, and $A_F(n+2)$ are all integers?",
+      "title": "Integral Fibonacci arithmetic means at three consecutive lengths"
+    },
+    "zh": {
+      "contribution": "形式化将初段算术平均值为整数表述为该初段长度整除其项和，并要求同一个正起始长度及其后两个连续长度都满足这一条件。",
+      "credit": "曼达尔和莫汉明确将此问归于 F. Luca 和 D. Marques，并引述了他们于二〇二五年发表的论文。曼达尔和莫汉还给出了这类三元组必须满足的同余条件。",
+      "motivation": "卢卡和马尔克斯证明，斐波那契数列初段的整数算术平均值在无穷多对相邻长度处出现。本题进一步问，是否存在三个连续的正整数长度，其初段算术平均值都为整数。",
+      "statement": "设 $(F_i)_{i\\geq 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且对每个 $i\\geq 0$，有 $F_{i+2}=F_{i+1}+F_i$。对正整数 $m$，定义\n$$\nA_F(m)=\\frac{1}{m}\\sum_{i=1}^{m}F_i.\n$$\n是否存在正整数 $n$，使得 $A_F(n)$、$A_F(n+1)$ 和 $A_F(n+2)$ 全都是整数？",
+      "title": "三个连续长度的斐波那契算术平均值都是整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224006-8B69-IntegralFibonacciMeansAtThreeConsecutiveLengths",
+  "review_scope": {
+    "boundary_cases": "Zero cannot be a starting length. Starting at one is within the original quantified domain, but the mean at length three is four thirds and excludes that start from the set formulation.",
+    "correspondence": {
+      "conclusion": "The target conjoins integrality at the starting length and its first two successors using a single existential witness.",
+      "correspondence": "Nat.fib supplies the same recurrence, the inclusive interval sums the same prefix, and a positive length divides its prefix sum exactly when the mean is integral.",
+      "definitions": "Page one defines the Fibonacci recurrence from indices zero and one and the mean of the terms from index one through the given positive length.",
+      "hypotheses": "The source restricts the starting length to a positive integer. Its two successors are also positive, so all denominators are defined.",
+      "reviewer": "site-review-plYgW4YjJgd_I4JycJDogEs9vdrYlDu-W7hfOUg1n24",
+      "scope": "The question concerns consecutive lengths with common difference one, as also asked in the last sentence of Question One dot Twenty-One. The separate arbitrary progression question is answered in Theorem One dot Twenty-Two.",
+      "source_statement": "Question One dot Twenty on page five asks whether the arithmetic means of the first Fibonacci terms are all integral at three consecutive positive lengths."
+    },
+    "dependencies": "The target uses Mathlib for natural numbers, Fibonacci values, inclusive finite intervals, sums and divisibility. Its declaration relies solely on those definitions.",
+    "domains": "The witness ranges over positive integers represented by natural numbers subject to strict positivity. The terms of every Fibonacci prefix and their sum are natural numbers.",
+    "nonvacuity": "Every positive integer is a candidate starting length. The existential assertion requires three simultaneous divisibility tests and is an open question in the cited restatement.",
+    "preparer": "site-publication-af7a8ac62e028b49e53582d777b570e347944e1c",
+    "reviewer": "site-review-plYgW4YjJgd_I4JycJDogEs9vdrYlDu-W7hfOUg1n24",
+    "source_sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e",
+    "target_digest": "28bf4f42a82462421ae998d4f1e2d9e60632d05bedbd3164b854c07073d016d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. Luca",
+      "D. Marques"
+    ],
+    "locator": "Question One dot Twenty on page five of the first version of Mandal and Mohan’s paper.",
+    "path": "README.md",
+    "prior_credit": "Mandal and Mohan credit F. Luca and D. Marques through reference nineteen. Their Theorem One dot Twenty-Four gives necessary congruence conditions for a triple.",
+    "revision": "af7a8ac62e028b49e53582d777b570e347944e1c",
+    "sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e"
+  },
+  "source_digest": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e",
+  "sources": {
+    "README.md": {
+      "sha256": "c2163f5c6649d9df1d3dba87204e0cec855c6df67216f3cc983c0e5dcb0d633e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let integralMean (m : ℕ) : Prop :=\n    m ∣ (Finset.Icc 1 m).sum Nat.fib\n  ∃ n : ℕ, 0 < n ∧ integralMean n ∧ integralMean (n + 1) ∧ integralMean (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "28bf4f42a82462421ae998d4f1e2d9e60632d05bedbd3164b854c07073d016d1"
+  },
+  "target_id": "proposition"
+}
